@@ -53,10 +53,6 @@
   {%- endif -%}
 
   {%- assign demo_zero_stock = false -%}
-  {%- if color_option_index > 0 and zero_stock_color == blank and colors.size > 0 -%}
-    {%- assign zero_stock_color = colors.first -%}
-    {%- assign demo_zero_stock = true -%}
-  {%- endif -%}
 
   {%- assign image_alt = banner_product.featured_image.alt | default: banner_product.title | default: 'Product image' -%}
   {%- assign unavailable_text = 'products.product.banner.not_available' | t -%}
