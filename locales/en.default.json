@@ -113,6 +113,14 @@
     "product_title": "Example product title",
     "collection_title": "Your collection's name"
   },
+  "product": {
+    "banner": {
+      "not_available": "Unavailable",
+      "select_color": "Select a color",
+      "available_prefix": "Available: ",
+      "in_stock": "In stock"
+    }
+  },
   "products": {
     "product": {
       "banner": {

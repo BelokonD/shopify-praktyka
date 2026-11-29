@@ -8,20 +8,25 @@
  * ------------------------------------------------------------
  */
 {
-  "products": {
-    "product": {
-      "banner": {
-        "not_available": "Недоступно",
-        "select_color": "Виберіть колір",
-        "available_prefix": "Доступно: ",
-        "in_stock": "У наявності"
-      },
-      "pickup_availability": {
-        "in_stock_at_html": "В наявності в <span class=\"color-foreground\">{{ location_name }}</span>",
-        "in_stock_in_store": "У наявності в магазині",
-        "in_store_only": "Товар можна придбати безпосередньо в цьому магазині. Самовивіз тут недоступний.",
-        "also_sold_in_store": "Також продається в магазині — можна придбати на місці"
-      }
+  "general": {
+    "password_page": {
+      "login_form_heading": "Увійдіть до магазину за допомогою пароля:",
+      "login_password_button": "Увійти за допомогою пароля",
+      "login_form_password_label": "Пароль"
+    }
+  },
+  "product": {
+    "banner": {
+      "not_available": "Недоступно",
+      "select_color": "Виберіть колір",
+      "available_prefix": "Доступно: ",
+      "in_stock": "У наявності"
+    },
+    "pickup_availability": {
+      "in_stock_at_html": "В наявності в <span class=\"color-foreground\">{{ location_name }}</span>",
+      "in_stock_in_store": "У наявності в магазині",
+      "in_store_only": "Товар можна придбати безпосередньо в цьому магазині. Самовивіз тут недоступний.",
+      "also_sold_in_store": "Також продається в магазині — можна придбати на місці"
     }
   }
 }
