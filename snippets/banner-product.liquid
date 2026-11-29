@@ -82,16 +82,6 @@
     </div>
 
     <div class="banner-product__content">
-      {%- assign vendor_downcase = banner_product.vendor | downcase -%}
-      {%- case vendor_downcase -%}
-        {%- when 'nike' -%}
-          <span class="banner-product__badge">Nike</span>
-        {%- when 'adidas' -%}
-          <span class="banner-product__badge">Adidas</span>
-        {%- when 'puma' -%}
-          <span class="banner-product__badge">Puma</span>
-      {%- endcase -%}
-
       <h2 class="banner-product__title">{{ banner_product.title | escape }}</h2>
 
       {%- if banner_product.price != blank -%}
