@@ -563,5 +563,9 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "teaser": {
+    "title": "Our collection",
+    "empty": "No products found in this collection."
   }
 }
