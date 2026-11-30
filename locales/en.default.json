@@ -308,7 +308,11 @@
       "cart_count": {
         "one": "{{ count }} item",
         "other": "{{ count }} items"
-      }
+      },
+      "home": "Home",
+      "catalog": "Catalog",
+      "search": "Search",
+      "cart": "Cart"
     },
     "cart": {
       "title": "Your cart",
@@ -343,6 +347,10 @@
         "title": "Have an account?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in</a> to check out faster."
       }
+    },
+    "a11y": {
+      "open_cart": "Open cart",
+      "main_nav": "Main navigation"
     },
     "footer": {
       "payment": "Payment methods"

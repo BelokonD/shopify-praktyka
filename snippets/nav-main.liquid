@@ -1,0 +1,30 @@
+<nav aria-label="{{ 'a11y.main_nav' | t }}">
+  <ul>
+    <li>
+      <a href="{{ routes.root_url }}">
+        {{ 'header.home' | t }}
+      </a>
+    </li>
+    <li>
+      <a href="{{ routes.all_products_collection_url }}">
+        {{ 'header.catalog' | t }}
+      </a>
+    </li>
+    <li>
+      <a href="{{ routes.search_url }}">
+        {{ 'header.search' | t }}
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<style>
+  .main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

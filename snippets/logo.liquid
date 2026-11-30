@@ -1,0 +1,18 @@
+<a href="{{ routes.root_url }}"
+   class="site-logo"
+   aria-label="{{ shop.name | escape }}">
+
+  {% if settings.logo != blank %}
+    {{
+      settings.logo
+      | image_url: width: 300
+      | image_tag:
+        alt: shop.name,
+        width: settings.logo_width,
+        loading: 'eager'
+    }}
+  {% else %}
+    {{ shop.name | escape }}
+  {% endif %}
+
+</a>
