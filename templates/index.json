@@ -48,6 +48,10 @@
         "show_text_below": false
       }
     },
+    "collection_teaser": {
+      "type": "collection-teaser",
+      "settings": {}
+    },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
@@ -79,6 +83,7 @@
   },
   "order": [
     "image_banner",
+    "collection_teaser",
     "featured_collection"
   ]
 }
