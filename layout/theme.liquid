@@ -8,6 +8,24 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
+    <script type="module">
+      import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
+
+      window.StandardEvents = StandardEvents;
+
+      customElements.define(
+        'collection-component',
+        StandardEvents.createViewEventElement()
+      );
+
+      customElements.define(
+        'product-component',
+        StandardEvents.createViewEventElement(HTMLElement, {
+          defaultTrigger: 'intersect'
+        })
+      );
+    </script>
+
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
