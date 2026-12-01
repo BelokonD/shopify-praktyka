@@ -315,14 +315,33 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
           );
 
           sectionsToRender.forEach((section) => {
+            const sectionHTML = parsedState.sections[section.section];
+
+            const sectionElement = document.getElementById(section.id);
+
+            if (!sectionHTML || !sectionElement) {
+              console.error('Секцію не знайдено:', {
+                id: section.id,
+                section: section.section,
+                htmlExists: !!sectionHTML,
+                elementExists: !!sectionElement
+              });
+              return;
+            }
+
             const elementToReplace =
-              document.getElementById(section.id).querySelector(section.selector) ||
-              document.getElementById(section.id);
-            elementToReplace.innerHTML = this.getSectionInnerHTML(
-              parsedState.sections[section.section],
+              sectionElement.querySelector(section.selector) || sectionElement;
+
+            const newHTML = this.getSectionInnerHTML(
+              sectionHTML,
               section.selector
             );
+
+            if (newHTML) {
+              elementToReplace.innerHTML = newHTML;
+            }
           });
+          
           const updatedValue = parsedState.items[line - 1] ? parsedState.items[line - 1].quantity : undefined;
           let message = '';
           if (items.length === parsedState.items.length && updatedValue !== parseInt(quantityElement.value)) {
@@ -420,7 +439,15 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
   }
 
   getSectionInnerHTML(html, selector) {
-    return new DOMParser().parseFromString(html, 'text/html').querySelector(selector).innerHTML;
+    const parsedHTML = new DOMParser().parseFromString(html, 'text/html');
+    const element = parsedHTML.querySelector(selector);
+
+    if (!element) {
+      console.error('Не знайдено елемент секції:', selector);
+      return '';
+    }
+
+    return element.innerHTML;
   }
 
   enableLoading(line) {
