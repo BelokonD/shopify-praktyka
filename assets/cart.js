@@ -128,18 +128,26 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
 
   validateQuantity(event) {
     const name =
-      this.enterPressedInput === event.target ? event.target.name : document.activeElement.getAttribute('name');
+      this.enterPressedInput === event.target
+        ? event.target.name
+        : document.activeElement?.getAttribute('name');
+
     this.enterPressedInput = null;
-    const inputValue = parseInt(event.target.value);
+
+    const inputValue = parseInt(event.target.value, 10);
     const index = event.target.dataset.index;
+    const min = parseInt(event.target.dataset.min, 10);
+    const max = parseInt(event.target.max, 10);
+    const step = parseInt(event.target.step, 10);
+
     let message = '';
 
-    if (inputValue < event.target.dataset.min) {
-      message = window.quickOrderListStrings.min_error.replace('[min]', event.target.dataset.min);
-    } else if (inputValue > parseInt(event.target.max)) {
-      message = window.quickOrderListStrings.max_error.replace('[max]', event.target.max);
-    } else if (inputValue % parseInt(event.target.step) !== 0) {
-      message = window.quickOrderListStrings.step_error.replace('[step]', event.target.step);
+    if (inputValue < min) {
+      message = `Мінімальна кількість товару: ${min}.`;
+    } else if (!Number.isNaN(max) && inputValue > max) {
+      message = `Максимальна кількість товару: ${max}.`;
+    } else if (step > 0 && inputValue % step !== 0) {
+      message = `Кількість товару має бути кратною ${step}.`;
     }
 
     if (message) {
@@ -147,6 +155,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     } else {
       event.target.setCustomValidity('');
       event.target.reportValidity();
+
       this.updateQuantity(
         index,
         inputValue,
