@@ -305,6 +305,15 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
           if (cartFooter) cartFooter.classList.toggle('is-empty', parsedState.item_count === 0);
           if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
 
+          console.log('Секції для оновлення:', sectionsToRender);
+
+          console.log(
+            'HTML підсумку:',
+            parsedState.sections[
+              document.getElementById('main-cart-footer').dataset.id
+            ]
+          );
+
           sectionsToRender.forEach((section) => {
             const elementToReplace =
               document.getElementById(section.id).querySelector(section.selector) ||
