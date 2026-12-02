@@ -90,7 +90,7 @@
             "heading": "Нова колекція",
             "button_text": "Переглянути",
             "link": "",
-            "aspect_ratio": "16-9"
+            "aspect_ratio": "1-1"
           }
         },
         "banner_2": {
@@ -110,7 +110,7 @@
             "heading": "Популярні товари",
             "button_text": "Детальніше",
             "link": "",
-            "aspect_ratio": "3-2"
+            "aspect_ratio": "1-1"
           }
         }
       },
