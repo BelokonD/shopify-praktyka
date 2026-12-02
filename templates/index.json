@@ -131,7 +131,7 @@
       "type": "featured-products",
       "settings": {
         "heading": "Обрані товари",
-        "collection": "",
+        "collection": "frontpage",
         "products_count": 4,
         "show_price": true,
         "show_rating": false,
