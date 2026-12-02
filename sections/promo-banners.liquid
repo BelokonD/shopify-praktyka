@@ -21,13 +21,19 @@
 
   #PromoBanners-{{ section.id }} .promo-banners__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #PromoBanners-{{ section.id }} .promo-banner {
+    min-width: 0;
+    overflow: hidden;
   }
 
   #PromoBanners-{{ section.id }} .promo-banner__image {
     display: block;
     width: 100%;
+    height: auto;
     object-fit: cover;
   }
 
@@ -44,7 +50,12 @@
   }
 
   #PromoBanners-{{ section.id }} .promo-banner__content {
-    padding: 16px;
+    padding: 12px;
+  }
+
+  #PromoBanners-{{ section.id }} .promo-banner__content h3 {
+    font-size: 20px;
+    margin: 0 0 8px;
   }
 
   #PromoBanners-{{ section.id }} .promo-banner__button {
@@ -56,15 +67,15 @@
     text-decoration: none;
   }
 
-  @media screen and (min-width: 750px) {
+  @media screen and (max-width: 989px) {
     #PromoBanners-{{ section.id }} .promo-banners__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media screen and (min-width: 990px) {
+  @media screen and (max-width: 749px) {
     #PromoBanners-{{ section.id }} .promo-banners__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
     }
   }
 {%- endstyle -%}
@@ -88,12 +99,14 @@
       {% for block in section.blocks %}
         <article class="promo-banner" {{ block.shopify_attributes }}>
           {% if block.settings.image != blank %}
+            {% assign image_class = 'promo-banner__image promo-banner__image--' | append: block.settings.aspect_ratio %}
+
             {{
               block.settings.image
-              | image_url: width: 1200
+              | image_url: width: 900
               | image_tag:
                 loading: 'lazy',
-                class: 'promo-banner__image promo-banner__image--' | append: block.settings.aspect_ratio
+                class: image_class
             }}
           {% endif %}
 
