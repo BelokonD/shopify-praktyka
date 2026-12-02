@@ -38,13 +38,13 @@
       "settings": {
         "image_overlay_opacity": 40,
         "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
         "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
         "desktop_content_alignment": "center",
+        "show_text_box": false,
         "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
         "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
         "show_text_below": false
       }
     },
@@ -55,20 +55,19 @@
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
+        "collection": "all",
+        "products_to_show": 8,
         "title": "Featured products",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
+        "color_scheme": "scheme-1",
         "image_ratio": "adapt",
         "image_shape": "default",
         "show_secondary_image": true,
@@ -76,6 +75,7 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
+        "swipe_on_mobile": false,
         "padding_top": 44,
         "padding_bottom": 36
       }
@@ -86,24 +86,30 @@
         "banner_1": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/images.jpg",
             "heading": "Нова колекція",
             "button_text": "Переглянути",
+            "link": "",
             "aspect_ratio": "16-9"
           }
         },
         "banner_2": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/istockphoto-1051202402-612x612.jpg",
             "heading": "Спеціальні пропозиції",
             "button_text": "Купити",
+            "link": "",
             "aspect_ratio": "1-1"
           }
         },
         "banner_3": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/m_suit.png",
             "heading": "Популярні товари",
             "button_text": "Детальніше",
+            "link": "",
             "aspect_ratio": "3-2"
           }
         }
@@ -115,6 +121,7 @@
       ],
       "settings": {
         "heading": "Промо-банери",
+        "subheading": "<p>Дізнайтеся більше про наші пропозиції.</p>",
         "text_alignment": "center",
         "padding": 32,
         "color_scheme": "light"
@@ -124,6 +131,7 @@
       "type": "featured-products",
       "settings": {
         "heading": "Обрані товари",
+        "collection": "",
         "products_count": 4,
         "show_price": true,
         "show_rating": false,
