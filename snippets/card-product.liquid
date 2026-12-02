@@ -1,22 +1,23 @@
-{% if product != blank %}
+{%- assign card_item = card_product | default: product -%}
+
+{% if card_item != blank %}
   <article class="product-card">
-    <a href="{{ product.url }}">
-      {% if product.featured_image != blank %}
+    <a href="{{ card_item.url }}">
+      {% if card_item.featured_image != blank %}
         {{
-          product.featured_image
+          card_item.featured_image
           | image_url: width: 600
           | image_tag:
-            alt: product.featured_image.alt
-              | default: product.title,
-            width: product.featured_image.width,
-            height: product.featured_image.height,
+            alt: card_item.featured_image.alt | default: card_item.title,
+            width: card_item.featured_image.width,
+            height: card_item.featured_image.height,
             loading: 'lazy'
         }}
       {% endif %}
 
-      <h2>{{ product.title | escape }}</h2>
+      <h2>{{ card_item.title | escape }}</h2>
     </a>
 
-    <p>{{ product.price | money }}</p>
+    <p>{{ card_item.price | money }}</p>
   </article>
 {% endif %}
