@@ -16,7 +16,7 @@
           "type": "heading",
           "settings": {
             "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "heading_size": "hxxl"
           }
         },
         "button": {
@@ -36,6 +36,8 @@
         "button"
       ],
       "settings": {
+        "image": "shopify://shop_images/t-shirt-store.jpg",
+        "image_2": "shopify://shop_images/urban-mens-fashion.jpg",
         "image_overlay_opacity": 40,
         "image_height": "large",
         "image_behavior": "none",
