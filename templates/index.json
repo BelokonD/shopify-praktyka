@@ -79,11 +79,63 @@
         "padding_top": 44,
         "padding_bottom": 36
       }
+    },
+    "promo_banners": {
+      "type": "promo-banners",
+      "blocks": {
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "heading": "Нова колекція",
+            "button_text": "Переглянути",
+            "aspect_ratio": "16-9"
+          }
+        },
+        "banner_2": {
+          "type": "banner",
+          "settings": {
+            "heading": "Спеціальні пропозиції",
+            "button_text": "Купити",
+            "aspect_ratio": "1-1"
+          }
+        },
+        "banner_3": {
+          "type": "banner",
+          "settings": {
+            "heading": "Популярні товари",
+            "button_text": "Детальніше",
+            "aspect_ratio": "3-2"
+          }
+        }
+      },
+      "block_order": [
+        "banner_1",
+        "banner_2",
+        "banner_3"
+      ],
+      "settings": {
+        "heading": "Промо-банери",
+        "text_alignment": "center",
+        "padding": 32,
+        "color_scheme": "light"
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Обрані товари",
+        "products_count": 4,
+        "show_price": true,
+        "show_rating": false,
+        "show_add_to_cart": true
+      }
     }
   },
   "order": [
     "image_banner",
     "collection_teaser",
-    "featured_collection"
+    "featured_collection",
+    "promo_banners",
+    "featured_products"
   ]
 }
