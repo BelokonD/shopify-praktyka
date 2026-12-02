@@ -10,10 +10,23 @@
         {{ 'sections.header.catalog' | t }}
       </a>
     </li>
-    <li>
-      <a href="{{ routes.search_url }}">
-        {{ 'sections.header.search' | t }}
-      </a>
-    </li>
   </ul>
+
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <label for="MainSearch">Пошук товарів</label>
+
+    <input
+      type="search"
+      id="MainSearch"
+      name="q"
+      placeholder="Введіть назву товару..."
+      value="{{ search.terms | escape }}"
+    >
+
+    <input type="hidden" name="type" value="product">
+
+    <button type="submit">
+      Знайти
+    </button>
+  </form>
 </nav>
