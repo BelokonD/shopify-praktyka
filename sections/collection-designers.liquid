@@ -1,0 +1,282 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{% assign designers = collection.metafields.custom.designers.value %}
+
+<section class="collection-designers page-width">
+  {% if designers != blank %}
+    <div class="collection-designers__list">
+      {% for designer in designers %}
+        <article class="designer-card">
+
+          {% if designer.photo.value != blank %}
+            <div class="designer-card__photo">
+              {{
+                designer.photo.value
+                | image_url: width: 600
+                | image_tag:
+                  alt: designer.name.value,
+                  loading: 'lazy',
+                  width: 300,
+                  height: 300
+              }}
+            </div>
+          {% endif %}
+
+          {% if designer.name.value != blank %}
+            <h2 class="designer-card__name">
+              {{ designer.name.value | escape }}
+            </h2>
+          {% endif %}
+
+          {% if designer.role.value != blank %}
+            <p class="designer-card__role">
+              {{ designer.role.value | escape }}
+            </p>
+          {% endif %}
+
+          {% if designer.bio.value != blank %}
+            <div class="designer-card__field">
+              <h3>Bio</h3>
+              <p>{{ designer.bio.value | escape | newline_to_br }}</p>
+            </div>
+          {% endif %}
+
+          {% if designer.tags.value != blank %}
+            <div class="designer-card__field">
+              <h3>Tags</h3>
+              <ul class="designer-card__tags" role="list">
+                {% for tag in designer.tags.value %}
+                  <li>{{ tag | escape }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          {% if designer.links.value != blank %}
+            <div class="designer-card__field">
+              <h3>Portfolio links</h3>
+              <ul class="designer-card__links" role="list">
+                {% for link in designer.links.value %}
+                  <li>
+                    <a href="{{ link | escape }}" target="_blank" rel="noopener noreferrer">
+                      {{ link | escape }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          {% if designer.date_of_birth.value != blank %}
+            <div class="designer-card__field">
+              <h3>Date of birth</h3>
+              <p>
+                {{ designer.date_of_birth.value | date: "%B %d, %Y" }}
+              </p>
+            </div>
+          {% endif %}
+
+          {% if designer.verified_designer.value == true %}
+            <div class="designer-card__verified">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="m7 12 3 3 7-7" />
+              </svg>
+              <span>Verified Designer</span>
+            </div>
+          {% endif %}
+
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="collection-designers__empty">
+      No designers have been added to this collection yet.
+    </p>
+  {% endif %}
+</section>
+
+<style>
+  .collection-designers {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .collection-designers__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .designer-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 840px;
+    padding: 52px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    color: #111;
+  }
+
+  .designer-card__photo {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 36px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #eee;
+  }
+
+  .designer-card__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .designer-card__name {
+    margin: 0;
+    text-align: center;
+    font-size: 42px;
+    line-height: 1.2;
+  }
+
+  .designer-card__role {
+    margin: 12px 0 38px;
+    text-align: center;
+    font-size: 28px;
+  }
+
+  .designer-card__field {
+    margin-top: 30px;
+  }
+
+  .designer-card__field h3 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 500;
+  }
+
+  .designer-card__field p,
+  .designer-card__links {
+    margin: 0;
+    font-size: 23px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .designer-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .designer-card__tags li {
+    padding: 7px 16px;
+    border-radius: 18px;
+    background: #f1f1f1;
+    font-size: 21px;
+  }
+
+  .designer-card__links {
+    padding: 0;
+    list-style: none;
+  }
+
+  .designer-card__links a {
+    color: #0645ad;
+    text-decoration: none;
+  }
+
+  .designer-card__links a:hover {
+    text-decoration: underline;
+  }
+
+  .designer-card__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: #d9f5e3;
+    color: #164b2c;
+    font-size: 22px;
+  }
+
+  .designer-card__verified svg {
+    flex-shrink: 0;
+    padding: 3px;
+    border-radius: 50%;
+    background: #164b2c;
+    color: #fff;
+  }
+
+  .collection-designers__empty {
+    text-align: center;
+  }
+
+  @media screen and (max-width: 749px) {
+    .designer-card {
+      padding: 24px;
+    }
+
+    .designer-card__photo {
+      width: 190px;
+      height: 190px;
+    }
+
+    .designer-card__name {
+      font-size: 30px;
+    }
+
+    .designer-card__role {
+      font-size: 22px;
+    }
+
+    .designer-card__field h3 {
+      font-size: 21px;
+    }
+
+    .designer-card__field p,
+    .designer-card__links {
+      font-size: 17px;
+    }
+
+    .designer-card__tags li {
+      font-size: 16px;
+    }
+
+    .designer-card__verified {
+      font-size: 17px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection designers",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection designers"
+    }
+  ]
+}
+{% endschema %}
