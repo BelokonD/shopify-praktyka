@@ -75,7 +75,8 @@
     "payment": "Payment methods",
     "login": "Log in",
     "search": "Search",
-    "copyright": "All rights reserved"
+    "copyright": "All rights reserved",
+    "contact": "Contact"
   },
   "custom_contact": {
     "honeypot": "Do not fill in this field",
