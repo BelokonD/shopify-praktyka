@@ -1,0 +1,298 @@
+{% assign selected_variant = product.selected_or_first_available_variant %}
+{% assign product_inquiry_id = 'ProductInquiry-' | append: section.id %}
+
+<section class="product-inquiry page-width">
+  <h2>{{ 'product_inquiry.heading' | t }}</h2>
+
+  {% form 'product', product, id: product_inquiry_id, class: 'product-inquiry__form' %}
+    {% if form.errors %}
+      <div class="form-errors" role="alert" aria-live="assertive">
+        <h3>{{ 'product_inquiry.error_heading' | t }}</h3>
+        {{ form.errors | default_errors }}
+      </div>
+    {% endif %}
+
+    <div
+      id="ProductInquiryStatus-{{ section.id }}"
+      class="form-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    {% if product.variants.size > 1 %}
+      <div class="product-inquiry__field">
+        <label for="ProductVariant-{{ section.id }}">
+          {{ 'product_inquiry.variant' | t }}
+        </label>
+
+        <select
+          id="ProductVariant-{{ section.id }}"
+          name="id"
+          required
+          aria-describedby="ProductVariantStatus-{{ section.id }}"
+        >
+          {% for variant in product.variants %}
+            <option
+              value="{{ variant.id }}"
+              data-available="{{ variant.available }}"
+              {% if selected_variant and variant.id == selected_variant.id %}selected{% endif %}
+            >
+              {{ variant.title | escape }}
+              {% unless variant.available %}
+                — {{ 'product_inquiry.sold_out' | t }}
+              {% endunless %}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% elsif selected_variant %}
+      <input type="hidden" name="id" value="{{ selected_variant.id }}">
+    {% endif %}
+
+    <p
+      id="ProductVariantStatus-{{ section.id }}"
+      class="product-inquiry__availability"
+      role="status"
+      aria-live="polite"
+    >
+      {% if selected_variant and selected_variant.available %}
+        {{ 'product_inquiry.available' | t }}
+      {% else %}
+        {{ 'product_inquiry.unavailable' | t }}
+      {% endif %}
+    </p>
+
+    <div class="product-inquiry__field">
+      <label for="ProductQuantity-{{ section.id }}">
+        {{ 'product_inquiry.quantity' | t }}
+      </label>
+      <input
+        id="ProductQuantity-{{ section.id }}"
+        type="number"
+        name="quantity"
+        value="1"
+        min="1"
+        step="1"
+        required
+      >
+    </div>
+
+    <div class="product-inquiry__field">
+      <label for="ProductReason-{{ section.id }}">
+        {{ 'product_inquiry.reason' | t }}
+      </label>
+      <input
+        id="ProductReason-{{ section.id }}"
+        type="text"
+        name="properties[Reason]"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="product-inquiry__field">
+      <label for="ProductContact-{{ section.id }}">
+        {{ 'product_inquiry.preferred_contact' | t }}
+      </label>
+      <select
+        id="ProductContact-{{ section.id }}"
+        name="properties[Preferred contact]"
+      >
+        <option value="Email">
+          {{ 'product_inquiry.contact_email' | t }}
+        </option>
+        <option value="Phone">
+          {{ 'product_inquiry.contact_phone' | t }}
+        </option>
+        <option value="No preference">
+          {{ 'product_inquiry.contact_any' | t }}
+        </option>
+      </select>
+    </div>
+
+    <button
+      type="submit"
+      name="add"
+      class="button"
+      {% unless selected_variant and selected_variant.available %}
+        disabled
+      {% endunless %}
+    >
+      {{ 'product_inquiry.add_to_cart' | t }}
+    </button>
+
+  {% endform %}
+</section>
+
+<style>
+  .product-inquiry {
+    max-width: 760px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .product-inquiry__form {
+    display: grid;
+    gap: 18px;
+  }
+
+  .product-inquiry__field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .product-inquiry__field input,
+  .product-inquiry__field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #777;
+    border-radius: 6px;
+    font: inherit;
+  }
+
+  .product-inquiry__availability {
+    margin: 0;
+  }
+
+  .product-inquiry__availability.is-unavailable {
+    color: #c00;
+  }
+
+  .form-errors {
+    padding: 16px;
+    border: 1px solid #c00;
+    border-radius: 6px;
+  }
+
+  .form-status:not(:empty) {
+    padding: 14px;
+    background: #e1f5e8;
+    border-radius: 6px;
+  }
+
+  .form-status.is-error {
+    background: #fde8e8;
+    color: #a00;
+  }
+
+  .product-inquiry button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  (() => {
+    const form = document.getElementById('{{ product_inquiry_id }}');
+    if (!form || form.dataset.initialized) return;
+
+    form.dataset.initialized = 'true';
+
+    const variantInput = form.querySelector('[name="id"]');
+    const variantStatus = document.getElementById('ProductVariantStatus-{{ section.id }}');
+    const submitButton = form.querySelector('[type="submit"]');
+    const status = document.getElementById('ProductInquiryStatus-{{ section.id }}');
+
+    const availableText = {{ 'product_inquiry.available' | t | json }};
+    const unavailableText = {{ 'product_inquiry.unavailable' | t | json }};
+    const successText = {{ 'product_inquiry.success' | t | json }};
+    const errorText = {{ 'product_inquiry.ajax_error' | t | json }};
+
+    function updateVariantState() {
+      if (!variantInput) return;
+
+      let available = true;
+
+      if (variantInput.tagName === 'SELECT') {
+        const option = variantInput.options[variantInput.selectedIndex];
+        available = option && option.dataset.available === 'true';
+      } else {
+        available = {% if selected_variant and selected_variant.available %}true{% else %}false{% endif %};
+      }
+
+      submitButton.disabled = !available;
+      variantStatus.textContent = available ? availableText : unavailableText;
+      variantStatus.classList.toggle('is-unavailable', !available);
+    }
+
+    if (variantInput && variantInput.tagName === 'SELECT') {
+      variantInput.addEventListener('change', updateVariantState);
+    }
+
+    updateVariantState();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      if (variantInput && variantInput.tagName === 'SELECT') {
+        const option = variantInput.options[variantInput.selectedIndex];
+        if (!option || option.dataset.available !== 'true') {
+          updateVariantState();
+          return;
+        }
+      }
+
+      const quantity = form.querySelector('[name="quantity"]');
+      if (quantity && Number(quantity.value) < 1) {
+        quantity.setCustomValidity({{ 'product_inquiry.quantity_error' | t | json }});
+        quantity.reportValidity();
+        return;
+      }
+
+      if (quantity) quantity.setCustomValidity('');
+
+      form.setAttribute('aria-busy', 'true');
+      submitButton.disabled = true;
+      status.textContent = '';
+      status.classList.remove('is-error');
+
+      try {
+        const url = new URL(form.action);
+        url.pathname = url.pathname.replace(/\/$/, '') + '.js';
+
+        const response = await fetch(url.toString(), {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: new FormData(form)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.description || errorText);
+        }
+
+        status.textContent = successText;
+        form.reset();
+        updateVariantState();
+
+        window.dispatchEvent(new CustomEvent('product:added', {
+          detail: result
+        }));
+      } catch (error) {
+        status.textContent = error.message || errorText;
+        status.classList.add('is-error');
+        updateVariantState();
+      } finally {
+        form.removeAttribute('aria-busy');
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product inquiry",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product inquiry"
+    }
+  ]
+}
+{% endschema %}

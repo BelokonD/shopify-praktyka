@@ -15,6 +15,28 @@
       "login_form_password_label": "Пароль"
     }
   },
+  "custom_contact": {
+    "honeypot": "Не заповнюйте це поле",
+    "message_error": "Будь ласка, перевірте повідомлення."
+  },
+  "product_inquiry": {
+    "heading": "Запит щодо товару",
+    "error_heading": "Не вдалося додати товар",
+    "variant": "Варіант товару",
+    "sold_out": "Немає в наявності",
+    "available": "Варіант доступний",
+    "unavailable": "Цей варіант наразі недоступний.",
+    "quantity": "Кількість",
+    "quantity_error": "Кількість має бути не меншою за 1.",
+    "reason": "Причина замовлення",
+    "preferred_contact": "Бажаний спосіб зв'язку",
+    "contact_email": "Електронна пошта",
+    "contact_phone": "Телефон",
+    "contact_any": "Без різниці",
+    "add_to_cart": "Додати в кошик",
+    "success": "Товар успішно додано до кошика.",
+    "ajax_error": "Не вдалося додати товар. Спробуйте ще раз."
+  },
   "product": {
     "banner": {
       "not_available": "Недоступно",

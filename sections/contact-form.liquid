@@ -29,109 +29,198 @@
         assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
       endif
     -%}
-    {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+    {%- assign contact_form_id = 'ContactForm-' | append: section.id -%}
+
+    {%- form 'contact', id: contact_form_id, class: contact_form_class -%}
+
       {%- if form.posted_successfully? -%}
-        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+        <div
+          class="form-status form__message"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          tabindex="-1"
+        >
           {{- 'icon-success.svg' | inline_asset_content -}}
           {{ 'templates.contact.form.post_success' | t }}
-        </h2>
-      {%- elsif form.errors -%}
-        <div class="form__message">
-          <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+        </div>
+      {%- endif -%}
+
+      {%- if form.errors -%}
+        <div class="form__message" role="alert" aria-live="assertive">
+          <h2 class="form-status caption-large text-body">
             {{- 'icon-error.svg' | inline_asset_content -}}
             {{ 'templates.contact.form.error_heading' | t }}
           </h2>
+          {{ form.errors | default_errors }}
         </div>
-        <ul class="form-status-list caption-large" role="list">
-          <li>
-            <a href="#ContactForm-email" class="link">
-              {{ form.errors.translated_fields.email | capitalize }}
-              {{ form.errors.messages.email }}
-            </a>
-          </li>
-        </ul>
       {%- endif -%}
+
+      <div class="contact-honeypot" aria-hidden="true">
+        <label for="ContactWebsite-{{ section.id }}">
+          {{ 'custom_contact.honeypot' | t }}
+        </label>
+        <input
+          type="text"
+          id="ContactWebsite-{{ section.id }}"
+          name="contact[website]"
+          tabindex="-1"
+          autocomplete="off"
+        >
+      </div>
+
       <div class="contact__fields">
         <div class="field">
           <input
             class="field__input"
             autocomplete="name"
             type="text"
-            id="ContactForm-name"
-            name="contact[{{ 'templates.contact.form.name' | t }}]"
-            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            id="ContactForm-name-{{ section.id }}"
+            name="contact[name]"
+            value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
             placeholder="{{ 'templates.contact.form.name' | t }}"
           >
-          <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
-        </div>
-        <div class="field field--with-error">
-          <input
-            autocomplete="email"
-            type="email"
-            id="ContactForm-email"
-            class="field__input"
-            name="contact[email]"
-            spellcheck="false"
-            autocapitalize="off"
-            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
-            aria-required="true"
-            {% if form.errors contains 'email' %}
-              aria-invalid="true"
-              aria-describedby="ContactForm-email-error"
-            {% endif %}
-            placeholder="{{ 'templates.contact.form.email' | t }}"
-          >
-          <label class="field__label" for="ContactForm-email">
-            {{- 'templates.contact.form.email' | t }}
-            <span aria-hidden="true">*</span></label
-          >
-          {%- if form.errors contains 'email' -%}
-            <small class="contact__field-error" id="ContactForm-email-error">
-              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
-              <span class="form__message">
-                <span class="svg-wrapper">
-                  {{- 'icon-error.svg' | inline_asset_content -}}
-                </span>
-                {{- form.errors.translated_fields.email | capitalize }}
-                {{ form.errors.messages.email -}}
-              </span>
-            </small>
-          {%- endif -%}
-        </div>
+          <label class="field__label" for="ContactForm-name-{{ section.id }}">
+            {{ 'templates.contact.form.name' | t }}
+          </label>
       </div>
-      <div class="field">
+
+      <div class="field field--with-error">
         <input
-          type="tel"
-          id="ContactForm-phone"
+          autocomplete="email"
+          type="email"
+          id="ContactForm-email-{{ section.id }}"
           class="field__input"
-          autocomplete="tel"
-          name="contact[{{ 'templates.contact.form.phone' | t }}]"
-          pattern="[0-9\-]*"
-          value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-          placeholder="{{ 'templates.contact.form.phone' | t }}"
+          name="contact[email]"
+          spellcheck="false"
+          autocapitalize="off"
+          value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+          placeholder="{{ 'templates.contact.form.email' | t }}"
+          required
+          aria-required="true"
+          {% if form.errors contains 'email' %}
+            aria-invalid="true"
+            aria-describedby="ContactForm-email-error-{{ section.id }}"
+          {% endif %}
         >
-        <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
-      </div>
-      <div class="field">
-        <textarea
-          rows="10"
-          id="ContactForm-body"
-          class="text-area field__input"
-          name="contact[{{ 'templates.contact.form.comment' | t }}]"
-          placeholder="{{ 'templates.contact.form.comment' | t }}"
-        >
-          {{- form.body -}}
-        </textarea>
-        <label class="form__label field__label" for="ContactForm-body">
-          {{- 'templates.contact.form.comment' | t -}}
+        <label class="field__label" for="ContactForm-email-{{ section.id }}">
+          {{ 'templates.contact.form.email' | t }}
+          <span aria-hidden="true">*</span>
         </label>
+
+        {% if form.errors contains 'email' %}
+          <small
+            class="contact__field-error"
+            id="ContactForm-email-error-{{ section.id }}"
+          >
+            <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+            {{ form.errors.messages.email }}
+          </small>
+        {% endif %}
       </div>
+    </div>
+
+    <div class="field">
+      <input
+        type="tel"
+        id="ContactForm-phone-{{ section.id }}"
+        class="field__input"
+        autocomplete="tel"
+        name="contact[phone]"
+        value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
+        placeholder="{{ 'templates.contact.form.phone' | t }}"
+      >
+      <label class="field__label" for="ContactForm-phone-{{ section.id }}">
+        {{ 'templates.contact.form.phone' | t }}
+      </label>
+    </div>
+
+    <div class="field">
+      <textarea
+        rows="10"
+        id="ContactForm-body-{{ section.id }}"
+        class="text-area field__input"
+        name="contact[body]"
+        placeholder="{{ 'templates.contact.form.comment' | t }}"
+        required
+        aria-required="true"
+          {% if form.errors contains 'body' %}
+            aria-invalid="true"
+            aria-describedby="ContactForm-body-error-{{ section.id }}"
+          {% endif %}
+        >{{ form.body | escape }}</textarea>
+
+        <label class="form__label field__label" for="ContactForm-body-{{ section.id }}">
+          {{ 'templates.contact.form.comment' | t }}
+          <span aria-hidden="true">*</span>
+        </label>
+
+        {% if form.errors contains 'body' %}
+          <small
+            class="contact__field-error"
+            id="ContactForm-body-error-{{ section.id }}"
+          >
+            {{ 'custom_contact.message_error' | t }}
+          </small>
+        {% endif %}
+      </div>
+
       <div class="contact__button">
         <button type="submit" class="button">
           {{ 'templates.contact.form.send' | t }}
         </button>
       </div>
+
     {%- endform -%}
+
+    <style>
+      .contact-honeypot {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+      }
+
+      #{{ contact_form_id }} [aria-invalid="true"] {
+        border-color: #c00;
+      }
+    </style>
+
+    <script>
+      (() => {
+        const form = document.getElementById({{ contact_form_id | json }});
+
+        if (!form || form.dataset.initialized === 'true') return;
+
+        form.dataset.initialized = 'true';
+
+        const honeypot = form.querySelector('[name="contact[website]"]');
+        const submitButton = form.querySelector('[type="submit"]');
+
+        form.addEventListener('submit', (event) => {
+          if (honeypot && honeypot.value.trim() !== '') {
+            event.preventDefault();
+            return;
+          }
+
+          if (!form.reportValidity()) {
+            event.preventDefault();
+            return;
+          }
+
+          form.setAttribute('aria-busy', 'true');
+
+          if (submitButton) {
+            submitButton.disabled = true;
+          }
+        });
+      })();
+    </script>
   </div>
 </div>
 

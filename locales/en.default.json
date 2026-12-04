@@ -66,6 +66,28 @@
       "name": "Slider"
     }
   },
+  "custom_contact": {
+    "honeypot": "Do not fill in this field",
+    "message_error": "Please check your message."
+  },
+  "product_inquiry": {
+    "heading": "Product inquiry",
+    "error_heading": "Unable to add product",
+    "variant": "Product variant",
+    "sold_out": "Sold out",
+    "available": "This variant is available",
+    "unavailable": "This variant is currently unavailable.",
+    "quantity": "Quantity",
+    "quantity_error": "Quantity must be at least 1.",
+    "reason": "Reason for order",
+    "preferred_contact": "Preferred contact",
+    "contact_email": "Email",
+    "contact_phone": "Phone",
+    "contact_any": "No preference",
+    "add_to_cart": "Add to cart",
+    "success": "Product successfully added to cart.",
+    "ajax_error": "Unable to add product. Please try again."
+  },
   "newsletter": {
     "label": "Email",
     "success": "Thanks for subscribing",
