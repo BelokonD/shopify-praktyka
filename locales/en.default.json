@@ -375,7 +375,10 @@
       "main_nav": "Main navigation"
     },
     "footer": {
-      "payment": "Payment methods"
+      "payment": "Payment methods",
+      "login": "Log in",
+      "search": "Search",
+      "copyright": "All rights reserved"
     },
     "featured_blog": {
       "view_all": "View all",
