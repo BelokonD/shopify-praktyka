@@ -1,0 +1,19 @@
+<div class="page-width">
+  <p>Перевірка JavaScript Liquid tag</p>
+</div>
+
+{% javascript %}
+  console.log('JS test loaded - javascript tag');
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "JS test",
+  "settings": [],
+  "presets": [
+    {
+      "name": "JS test"
+    }
+  ]
+}
+{% endschema %}

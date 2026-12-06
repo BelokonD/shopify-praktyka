@@ -72,5 +72,19 @@
         shareSuccess: `{{ 'general.share.success_message' | t }}`
       };
     </script>
+
+    <!-- 1. Inline -->
+    <script>
+      console.log('JS test loaded - inline');
+    </script>
+
+    <!-- 2. Через script_tag -->
+    {{ 'script.js' | asset_url | script_tag }}
+
+    <!-- 3. Через defer -->
+    <script src="{{ 'script-defer.js' | asset_url }}" defer></script>
+
+    <!-- 4. Через async -->
+    <script src="{{ 'script-async.js' | asset_url }}" async></script>
   </body>
 </html>
