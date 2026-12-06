@@ -5,7 +5,7 @@
   class="recommendations-carousel page-width"
   data-product-recommendations
   data-product-id="{{ product.id }}"
-  <p>Product ID: {{ product.id }}</p>
+  data-debug-product-id="{{ product.id }}"
   data-limit="{{ section.settings.limit }}"
   data-intent="{{ section.settings.intent }}"
   data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
