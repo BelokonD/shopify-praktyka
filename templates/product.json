@@ -94,6 +94,11 @@
         "padding_bottom": 0
       }
     },
+    "product_inquiry_form_jemYfV": {
+      "type": "product-inquiry-form",
+      "name": "Product inquiry",
+      "settings": {}
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -112,9 +117,9 @@
         "padding_bottom": 28
       }
     },
-    "product_inquiry_form_jemYfV": {
-      "type": "product-inquiry-form",
-      "name": "Product inquiry",
+    "js_test_7XaaRz": {
+      "type": "js-test",
+      "name": "JS test",
       "settings": {}
     }
   },
@@ -122,6 +127,7 @@
     "main",
     "disclosures",
     "product_inquiry_form_jemYfV",
-    "related-products"
+    "related-products",
+    "js_test_7XaaRz"
   ]
 }
