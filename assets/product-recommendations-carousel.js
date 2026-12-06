@@ -142,6 +142,16 @@
 
         const products = data.products || [];
 
+        console.log('Product ID:', productId);
+        console.log('Recommendations count:', products.length);
+        console.table(
+            products.map((product) => ({
+                title: product.title,
+                id: product.id,
+                url: product.url
+            }))
+        );
+
         if (products.length === 0) {
           section.hidden = true;
           return;
