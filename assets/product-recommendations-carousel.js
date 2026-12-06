@@ -7,11 +7,11 @@
     const productId = section.dataset.productId;
     const limit = section.dataset.limit || 4;
     const intent = section.dataset.intent || 'related';
-    console.log('Recommendations settings:', {
-      productId,
-      limit,
-      intent
-    });
+    console.log(
+      'PRODUCT:', productId,
+      '| LIMIT:', limit,
+      '| INTENT:', intent
+    );
     const currency = section.dataset.currency || 'UAH';
     const locale = section.dataset.locale || 'uk-UA';
 
