@@ -36,18 +36,6 @@
       return;
     }
 
-    console.log('RECOMMENDATIONS:', products.length);
-
-    console.table(
-      products.map((p) => ({
-        title: p.title,
-        id: p.id,
-        price: p.price,
-        available: p.available,
-        url: p.url
-      }))
-    );
-
     const formatPrice = (price) => {
       return new Intl.NumberFormat(locale, {
         style: 'currency',
@@ -158,6 +146,18 @@
         const data = await response.json();
 
         const products = data.products || [];
+
+        console.log('RECOMMENDATIONS:', products.length);
+
+        console.table(
+          products.map((p) => ({
+            title: p.title,
+            id: p.id,
+            price: p.price,
+            available: p.available,
+            url: p.url
+          }))
+        );
 
         console.log('Product ID:', productId);
         console.log('Recommendations count:', products.length);
