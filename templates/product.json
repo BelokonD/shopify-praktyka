@@ -124,7 +124,7 @@
       "settings": {
         "heading": "Вам також може сподобатися",
         "limit": 4,
-        "intent": "related"
+        "intent": "complementary"
       }
     }
   },
