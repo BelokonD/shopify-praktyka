@@ -116,18 +116,12 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
-    },
-    "js_test_7XaaRz": {
-      "type": "js-test",
-      "name": "JS test",
-      "settings": {}
     }
   },
   "order": [
     "main",
     "disclosures",
     "product_inquiry_form_jemYfV",
-    "related-products",
-    "js_test_7XaaRz"
+    "related-products"
   ]
 }
