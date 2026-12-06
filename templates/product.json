@@ -116,12 +116,22 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "product_recommendations_carousel_GCjmGY": {
+      "type": "product-recommendations-carousel",
+      "name": "Product recommendations",
+      "settings": {
+        "heading": "Вам також може сподобатися",
+        "limit": 4,
+        "intent": "related"
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
     "product_inquiry_form_jemYfV",
-    "related-products"
+    "related-products",
+    "product_recommendations_carousel_GCjmGY"
   ]
 }
