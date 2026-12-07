@@ -4,7 +4,6 @@
   <article class="product-card">
     <a href="{{ card_item.url }}">
       {% if card_item.featured_image != blank %}
-        <!-- TEST-CARD-PRODUCT-123 -->
         {{
           card_item.featured_image
           | image_url: width: 600
