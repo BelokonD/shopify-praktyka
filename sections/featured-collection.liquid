@@ -103,12 +103,10 @@
         {% assign skip_card_product_styles = false %}
 
         {%- if section.settings.collection.products.size > 0 -%}
-          {% assign lazy_load = false %}
+          {% assign lazy_load = true %}
+
           {% paginate section.settings.collection.products by section.settings.products_to_show %}
             {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
-              {% if lazy_load == false and forloop.index > max_columns_to_show %}
-                {% assign lazy_load = true %}
-              {% endif %}
               <li
                 id="Slide-{{ section.id }}-{{ forloop.index }}"
                 class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -131,6 +129,7 @@
                   product_view_context: 'collection'
                 %}
               </li>
+
               {%- assign skip_card_product_styles = true -%}
             {%- endfor -%}
           {% endpaginate %}
