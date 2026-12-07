@@ -4,15 +4,27 @@
   <article class="product-card">
     <a href="{{ card_item.url }}">
       {% if card_item.featured_image != blank %}
-        {{
-          card_item.featured_image
-          | image_url: width: 600
-          | image_tag:
-            alt: card_item.featured_image.alt | default: card_item.title,
-            widths: '165, 240, 360, 480, 600',
-            sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
-            loading: 'lazy'
-        }}
+        {% if lazy_load == true %}
+          {{
+            card_item.featured_image
+            | image_url: width: 600
+            | image_tag:
+              alt: card_item.featured_image.alt | default: card_item.title,
+              widths: '165, 240, 360, 480, 600',
+              sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+              loading: 'lazy'
+          }}
+        {% else %}
+          {{
+            card_item.featured_image
+            | image_url: width: 600
+            | image_tag:
+              alt: card_item.featured_image.alt | default: card_item.title,
+              widths: '165, 240, 360, 480, 600',
+              sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+              loading: 'eager'
+          }}
+        {% endif %}
       {% endif %}
 
       <h2>{{ card_item.title | escape }}</h2>
