@@ -1,6 +1,9 @@
 {%- assign card_item = card_product | default: product -%}
 
 {% if card_item != blank %}
+  <p style="display:none;">
+    Lazy load: {{ lazy_load }}
+  </p>
   <article class="product-card">
     <a href="{{ card_item.url }}">
       {% if card_item.featured_image != blank %}
