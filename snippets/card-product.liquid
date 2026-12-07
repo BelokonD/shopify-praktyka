@@ -9,14 +9,14 @@
       {% if card_item.featured_image != blank %}
         {{
           card_item.featured_image
-    |       image_url: width: 600
-    |       image_tag:
+          | image_url: width: 600
+          | image_tag:
             alt: card_item.featured_image.alt | default: card_item.title,
             width: card_item.featured_image.width,
             height: card_item.featured_image.height,
             widths: '165, 240, 360, 480, 600',
             sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
-            loading: lazy_load | default: true
+            loading: 'lazy'
         }}
       {% endif %}
       <h2>{{ card_item.title | escape }}</h2>
