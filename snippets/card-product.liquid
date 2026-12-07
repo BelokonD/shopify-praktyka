@@ -1,14 +1,14 @@
 {%- assign card_item = card_product | default: product -%}
 
 {% if card_item != blank %}
-  <p style="display:none;">
-    Lazy load: {{ lazy_load }}
-  </p>
-  <!-- CARD-PRODUCT-TEST-2026 -->
   <article class="product-card">
     <a href="{{ card_item.url }}">
       {% if card_item.featured_image != blank %}
         {% assign image_loading = 'lazy' %}
+
+        {% if lazy_load == false %}
+          {% assign image_loading = 'eager' %}
+        {% endif %}
 
         {{
           card_item.featured_image
@@ -22,6 +22,7 @@
             loading: image_loading
         }}
       {% endif %}
+
       <h2>{{ card_item.title | escape }}</h2>
     </a>
 
