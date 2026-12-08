@@ -490,3 +490,19 @@
     color: currentColor;
   }
 }
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .banner__content {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .banner__box {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .banner__heading {
+    overflow-wrap: anywhere;
+  }
+}
