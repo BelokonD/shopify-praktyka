@@ -14,12 +14,17 @@
   .site-header {
     padding: 20px 0;
     border-bottom: 1px solid #e5e5e5;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .site-header .container {
     max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 20px;
+    box-sizing: border-box;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -29,9 +34,54 @@
   .site-header a {
     color: inherit;
     text-decoration: none;
+    flex-shrink: 0;
   }
 
   .site-header a:hover {
     text-decoration: underline;
+  }
+
+  .site-header nav {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .site-header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .site-header nav form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site-header nav input[type="search"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  @media screen and (max-width: 750px) {
+    .site-header .container {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .site-header nav {
+      order: 3;
+      flex: 1 1 100%;
+    }
+
+    .site-header nav form {
+      width: 100%;
+    }
   }
 </style>
