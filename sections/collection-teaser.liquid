@@ -18,43 +18,37 @@
         {% endfor %}
       </div>
 
-      {% else %}
-        <p>{{ 'teaser.empty' | t }}</p>
-      {% endif %}
-      </div>
+    {% else %}
+      <p>{{ 'teaser.empty' | t }}</p>
+    {% endif %}
+  </div>
 </section>
 
 <style>
   .collection-teaser,
   .collection-teaser .container,
-  .product-grid,
-  .product-card {
+  .collection-teaser .product-grid,
+  .collection-teaser .product-card {
     min-width: 0;
     max-width: 100%;
   }
 
-  .product-card img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-  .product-grid {
+  .collection-teaser .product-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
   }
 
-  .product-card img {
+  .collection-teaser .product-card img {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
+    object-fit: contain;
   }
 
   @media screen and (max-width: 750px) {
-    .product-grid {
+    .collection-teaser .product-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
