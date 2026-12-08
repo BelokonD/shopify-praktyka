@@ -11,26 +11,17 @@
 
       <div class="product-grid">
         {% for product in featured_collection.products limit: 4 %}
-          {% assign lazy_load = false %}
-
-          {% for product in featured_collection.products limit: 4 %}
-            {% render 'card-product',
-              card_product: product,
-              lazy_load: true
-            %}
-          {% endfor %}
-
           {% render 'card-product',
             card_product: product,
-            lazy_load: lazy_load
+            lazy_load: true
           %}
         {% endfor %}
       </div>
 
-    {% else %}
-      <p>{{ 'teaser.empty' | t }}</p>
-    {% endif %}
-  </div>
+      {% else %}
+        <p>{{ 'teaser.empty' | t }}</p>
+      {% endif %}
+      </div>
 </section>
 
 <style>
@@ -48,7 +39,7 @@
     max-width: 100%;
     height: auto;
     object-fit: contain;
-  }
+}
 
   .product-grid {
     display: grid;
