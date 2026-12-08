@@ -116,11 +116,7 @@
                 {% endif %}
               >
                 
-                {% if forloop.index > 2 %}
-                  {% assign lazy_load = true %}
-                {% else %}
-                  {% assign lazy_load = false %}
-                {% endif %}
+                {% assign lazy_load = true %}
                 
                 {% render 'card-product',
                   card_product: product,
