@@ -31,10 +31,20 @@
 </section>
 
 <style>
-  .collection-teaser .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
+  .collection-teaser,
+  .collection-teaser .container,
+  .product-grid,
+  .product-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .product-card img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   .product-grid {
