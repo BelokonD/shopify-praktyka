@@ -247,16 +247,19 @@
                     <label
                       class="quantity__label form__label"
                       for="Quantity-{{ section.id }}"
-                      aria-labelledby="quantity-label-{{ section.id }}"
                     >
-                      <span aria-hidden="true">{{ 'products.product.quantity.label' | t }}</span>
-                      <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}" aria-hidden="true">
+                      <span>{{ 'products.product.quantity.label' | t }}</span>
+
+                      <span
+                        class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}"
+                        aria-hidden="true"
+                      >
                         {%- render 'loading-spinner' -%}
-                        <span
-                          >(
+                        <span>
+                          (
                           {{- 'products.product.quantity.in_cart_html' | t: quantity: cart_qty -}}
-                          )</span
-                        >
+                          )
+                        </span>
                       </span>
                     </label>
                     <div class="price-per-item__container">
