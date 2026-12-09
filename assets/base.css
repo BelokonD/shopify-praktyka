@@ -3641,3 +3641,11 @@ details-disclosure > details {
   outline-offset: 3px;
   box-shadow: 0 0 0 2px #ffffff;
 }
+
+.banner__heading {
+  color: #ffffff;
+}
+
+.banner__buttons .button {
+  color: #ffffff;
+}
