@@ -3635,3 +3635,9 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+:focus-visible {
+  outline: 2px solid #005fcc;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
