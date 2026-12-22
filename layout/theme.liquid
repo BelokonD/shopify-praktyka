@@ -35,6 +35,16 @@
     {{ content_for_header }}
   </head>
 
+  <script>
+    console.log('JS test loaded - inline');
+  </script>
+
+  {{ 'script.js' | asset_url | script_tag }}
+
+  <script src="{{ 'script-defer.js' | asset_url }}" defer></script>
+
+  <script src="{{ 'script-async.js' | asset_url }}" async></script>
+
   <body>
     {% section 'header' %}
 
